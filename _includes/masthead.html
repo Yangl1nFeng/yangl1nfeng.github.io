@@ -1,23 +1,19 @@
 {% include base_path %}
 
-<div class="masthead">
+<header class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
-      <a class="site-brand" href="{{ base_path }}/" aria-label="Yanglin's Homepage, home"><span class="site-brand__mark" aria-hidden="true">YF</span><span>Yanglin's Homepage</span></a>
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
-        <ul class="visible-links">
+      <a class="site-brand" href="{{ base_path }}/">
+        <img src="{{ '/images/favicon.svg' | relative_url }}" width="34" height="34" alt="">
+        Yanglin’s Homepage
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
           {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-              {% else %}
-              {% assign domain = base_path %}
-            {% endif %}
-            <li class="masthead__menu-item{% if page.url == link.url %} is-active{% endif %}"><a href="{{ domain }}{{ link.url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+            <li><a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% elsif page.collection == 'portfolio' and link.url == '/portfolio/' %} aria-current="location"{% endif %}>{{ link.title }}</a></li>
           {% endfor %}
         </ul>
-        <ul class="hidden-links hidden"></ul>
       </nav>
     </div>
   </div>
-</div>
+</header>

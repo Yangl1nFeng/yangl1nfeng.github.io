@@ -13,11 +13,6 @@
 
   <div class="publication-card__body">
     {% unless include.detail %}
-      <div class="publication-card__eyebrow">
-        <span>{{ paper.venue_short | default: paper.venue | escape }}</span>
-        <span aria-hidden="true" class="publication-card__dot"></span>
-        <span>{{ paper.year }}</span>
-      </div>
       <h3 class="publication-card__title" id="publication-{{ paper.slug | default: paper.title | slugify }}">
         <a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a>
       </h3>
@@ -28,17 +23,19 @@
     </p>
 
     <p class="publication-card__venue">
-      {{ paper.venue | escape }}{% if paper.event_detail %}, {{ paper.event_detail | escape }}{% else %}, {{ paper.year }}.{% endif %}
+      <cite>{{ paper.venue | escape }}</cite>{% if paper.event_detail %}, {{ paper.event_detail | escape }}{% else %}, {{ paper.year }}.{% endif %}
     </p>
 
-    {% if paper.note or paper.paper_url or paper.code_url or paper.video_url %}
+    {% if paper.note or paper.presentation or paper.paper_url or paper.code_url or paper.video_url %}
       <div class="publication-card__footer">
-        {% if paper.note %}<span class="publication-card__note">{{ paper.note | escape }}</span>{% endif %}
+        {% if paper.note or paper.presentation %}
+          <span class="publication-card__note">{{ paper.note | escape }}{% if paper.note and paper.presentation %}, {% endif %}{% if paper.presentation %}<strong>{{ paper.presentation | escape }}</strong>{% endif %}</span>
+        {% endif %}
         {% if paper.paper_url or paper.code_url or paper.video_url %}
           <div class="publication-card__links">
-            {% if paper.paper_url %}<a href="{{ paper.paper_url | escape }}" aria-label="Read {{ paper.title | escape }}">Paper <span aria-hidden="true">↗</span></a>{% endif %}
-            {% if paper.code_url %}<a href="{{ paper.code_url | escape }}" aria-label="View code for {{ paper.title | escape }}">Code <span aria-hidden="true">↗</span></a>{% endif %}
-            {% if paper.video_url %}<a href="{{ paper.video_url | escape }}" aria-label="Watch oral presentation for {{ paper.title | escape }}">Oral video <span aria-hidden="true">↗</span></a>{% endif %}
+            {% if paper.paper_url %}<a href="{{ paper.paper_url | escape }}" aria-label="Read {{ paper.title | escape }}">Paper</a>{% endif %}
+            {% if paper.code_url %}<a href="{{ paper.code_url | escape }}" aria-label="View code for {{ paper.title | escape }}">Code</a>{% endif %}
+            {% if paper.video_url %}<a href="{{ paper.video_url | escape }}" aria-label="Watch presentation for {{ paper.title | escape }}">Video</a>{% endif %}
           </div>
         {% endif %}
       </div>
