@@ -19,12 +19,10 @@ redirect_from:
 <section class="home-section" aria-labelledby="news-title">
   <h2 id="news-title">News</h2>
   <ol class="news-list">
-    <li><time datetime="2026-10">Oct 2026</time><span>Received the <strong>Doctoral Student National Scholarship</strong>.</span></li>
     <li><time datetime="2026-09-14">Sep 2026</time><span>One paper was accepted by <a href="{{ '/portfolio/za_101/' | relative_url }}">IEEE Transactions on Knowledge and Data Engineering (TKDE)</a>. Congratulations to Yongxiang and coauthors!</span></li>
     <li><time datetime="2026-05-01">May 2026</time><span>One paper was accepted by <a href="{{ icml_paper.url | relative_url }}">ICML 2026</a>{% if icml_paper.presentation %} <strong>({{ icml_paper.presentation | escape }})</strong>{% endif %}. Thanks to all coauthors!</span></li>
     <li><time datetime="2026-03-28">Mar 2026</time><span>One paper was accepted by <a href="{{ '/portfolio/mm18/' | relative_url }}">IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</a>.</span></li>
     <li><time datetime="2026-01-09">Jan 2026</time><span>Received the Sichuan University Tencent Scholarship (Special Grade).</span></li>
-    <li><time datetime="2025-12-15">Dec 2025</time><span>Selected for the Doctoral Program of the CAST Young Science and Technology Talent Cultivation Project.</span></li>
   </ol>
   <details class="news-archive">
     <summary>Earlier updates</summary>
